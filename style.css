@@ -14,6 +14,10 @@ a:focus-visible,button:focus-visible{outline:4px solid var(--gold);outline-offse
 .site-nav a{font-weight:800;font-size:14px;text-decoration:none;color:var(--ink);background:var(--gold);padding:8px 18px}
 .site-nav a + a{background:var(--white)}
 .site-nav a:hover{background:var(--gold-l)}
+/* 欄が2つあるとき：今いる場所のタブだけ金色 */
+.site-nav a.on{background:var(--gold)}
+.site-nav a.off{background:var(--white)}
+.site-nav a.on:hover,.site-nav a.off:hover{background:var(--gold-l)}
 
 main{max-width:860px;margin:0 auto;padding:44px 24px 80px}
 .meta{margin:0;display:flex;align-items:center;gap:12px}
@@ -86,10 +90,38 @@ mark.todo{background:#fff3b0}
 .zone{scroll-margin-top:20px}
 .zone + .zone{margin-top:76px}
 .zone-head{margin-bottom:22px}
-.zone-head h2{font-weight:800;font-size:30px;line-height:1.4;margin:0}
-.zone-head h2::before{content:"";display:block;width:56px;height:10px;background:var(--gold);margin-bottom:12px}
+.zone-head h1,.zone-head h2{font-weight:800;font-size:30px;line-height:1.4;margin:0}
+.zone-head h1::before,.zone-head h2::before{content:"";display:block;width:56px;height:10px;background:var(--gold);margin-bottom:12px}
 .zone-head p{margin:6px 0 0;font-size:14px;line-height:1.8;color:var(--muted)}
 .zone-head a{color:var(--ink);font-weight:700;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--gold)}
+main > .back{max-width:none}
+/* ホーム：2つの入口。発売情報は黒、日記は白 */
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-right:8px}
+.door{display:flex;flex-direction:column;background:var(--white);border:4px solid var(--ink);box-shadow:8px 8px 0 var(--gold);padding:28px 26px 26px;scroll-margin-top:20px}
+.door h2{font-family:var(--disp);font-weight:400;font-size:40px;line-height:1.2;letter-spacing:-.01em;margin:0}
+.door h2 a{color:inherit;text-decoration:none}
+.door-lead{margin:10px 0 0;font-size:14px;line-height:1.8;color:var(--muted)}
+.door-pick{display:block;margin:22px 0 26px;padding-top:20px;border-top:4px solid var(--ink);color:inherit;text-decoration:none}
+.door-label{display:block;font-weight:800;font-size:13px;line-height:1.4;margin-bottom:12px}
+.door .thumb{display:block;aspect-ratio:16/9;margin:0 0 18px;box-shadow:none}
+.door .meta{flex-wrap:wrap;gap:8px 14px}
+.door .meta .cat{order:2}
+.door .meta .badge{order:3}
+.door .post-date{font-size:38px}
+.door .post-date .y,.door .post-date .sep{display:none}
+.door .post-title{font-size:20px;margin:12px 0 0}
+.door-pick:hover .post-title{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:3px;text-underline-offset:5px}
+.door-go{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:800;font-size:15px;line-height:1.6;text-decoration:none;padding:12px 18px;background:var(--ink);color:var(--white)}
+.door-count{font-size:13px}
+.door-go:hover{background:var(--gold-l);color:var(--ink)}
+.door-release{background:var(--ink);color:var(--white)}
+.door-release h2{color:var(--gold)}
+.door-release .door-lead{color:#cfcabd}
+.door-release .door-pick{border-top-color:var(--white)}
+.door-release .thumb{border-color:var(--white)}
+.door-release .cat{background:var(--white);color:var(--ink)}
+.door-release .door-go{background:var(--gold);color:var(--ink)}
+.door-release .door-go:hover{background:var(--gold-l)}
 /* 発売情報の記事：大きな数字は「発売日」。画像は横長 */
 .rel{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px}
 .rel-when{font-weight:800;font-size:13.5px;line-height:1.4}
@@ -126,6 +158,12 @@ mark.todo{background:#fff3b0}
   .more .post-list .post-date{font-size:24px}
   .more .post-title{font-size:16.5px}
   .zone + .zone{margin-top:56px}
+  .doors{grid-template-columns:1fr;gap:28px;margin-right:5px}
+  .door{padding:22px 18px 20px;box-shadow:5px 5px 0 var(--gold)}
+  .door h2{font-size:32px}
+  .door .thumb{margin:0 0 14px}
+  .door .post-date{font-size:30px}
+  .door .post-title{font-size:18px}
   .zone-head h2{font-size:24px}
   .zone-head p{font-size:13px}
   .post-list .rel-item a{grid-template-columns:1fr;gap:14px}

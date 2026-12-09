@@ -82,6 +82,26 @@ figure img{max-width:100%;height:auto;display:block;border:3px solid var(--ink);
 mark.todo{background:#fff3b0}
 .empty{color:var(--muted)}
 
+/* 一覧を2つの欄に分けたときの見出し（発売情報／日記） */
+.zone{scroll-margin-top:20px}
+.zone + .zone{margin-top:76px}
+.zone-head{margin-bottom:22px}
+.zone-head h2{font-weight:800;font-size:30px;line-height:1.4;margin:0}
+.zone-head h2::before{content:"";display:block;width:56px;height:10px;background:var(--gold);margin-bottom:12px}
+.zone-head p{margin:6px 0 0;font-size:14px;line-height:1.8;color:var(--muted)}
+.zone-head a{color:var(--ink);font-weight:700;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--gold)}
+/* 発売情報の記事：大きな数字は「発売日」。画像は横長 */
+.rel{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px}
+.rel-when{font-weight:800;font-size:13.5px;line-height:1.4}
+.cat,.badge{white-space:nowrap;flex:none}
+.post-head .meta{flex-wrap:wrap;gap:8px 12px}
+.post-list .rel-item .meta{flex-wrap:wrap;gap:8px 14px}
+.post-list .rel-item a{grid-template-columns:1fr 300px}
+.post-list .rel-item.no-thumb a{grid-template-columns:1fr}
+.rel-item .thumb{aspect-ratio:16/9}
+.more .post-list .rel-item a{grid-template-columns:1fr 168px}
+.more .post-list .rel-item.no-thumb a{grid-template-columns:1fr}
+
 @media (max-width:640px){
   body{font-size:16px}
   .site-header{padding:26px 16px 0}
@@ -105,6 +125,13 @@ mark.todo{background:#fff3b0}
   .more .post-list a{grid-template-columns:1fr 92px;gap:16px;padding:18px 0}
   .more .post-list .post-date{font-size:24px}
   .more .post-title{font-size:16.5px}
+  .zone + .zone{margin-top:56px}
+  .zone-head h2{font-size:24px}
+  .zone-head p{font-size:13px}
+  .post-list .rel-item a{grid-template-columns:1fr;gap:14px}
+  .post-list .rel-item .thumb{order:0;margin:0 5px 0 0}
+  .more .post-list .rel-item a{grid-template-columns:1fr 118px;gap:16px}
+  .more .post-list .rel-item .thumb{order:2;margin:6px 5px 0 0}
 }
 @media (prefers-reduced-motion:reduce){.thumb,.back a{transition:none}}
 .draft-bar{background:#d42b1e;color:#fff;text-align:center;font-size:13px;font-weight:700;padding:6px}
